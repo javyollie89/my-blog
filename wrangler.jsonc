@@ -1,4 +1,3 @@
-cat << 'EOF' > wrangler.jsonc
 {
   "name": "my-blog",
   "compatibility_date": "2026-12-17",
@@ -6,4 +5,3 @@ cat << 'EOF' > wrangler.jsonc
     "directory": "./dist"
   }
 }
-EOF
