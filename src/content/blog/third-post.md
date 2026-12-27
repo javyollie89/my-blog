@@ -1,16 +1,40 @@
 ---
-title: 'Third post'
-description: 'Lorem ipsum dolor sit amet'
+title: 'VHDL Simple Testbench and Design-Under-Test'
+description: 'EDA Playground Simulation Example'
 pubDate: 'Jul 22 2022'
-heroImage: '../../assets/blog-placeholder-2.jpg'
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
+Tutorial on setting up a VHDL Simulator example.
 
-Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc. Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra massa massa ultricies mi.
+I have been working as a VHDL designer and just wanted to share a few examples on getting started with FPGAs. I always thought that this site called [NANDLAND](https://nandland.com/
+) was a great way to start learning about FPGAs and gets you to start coding right away.
 
-Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
+In this example, I go over the example that Russell Merrick provided that shows different ways to blink an LED.
 
-Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id cursus metus aliquam eleifend mi.
+One interesting thing that I never realized is that when you login to EDA Playground, you can actually save your example design for others to view and simulate right away. I have been trying to mentor my nephew through the process and sometimes feels like setting up basic tools ends up taking the most time/overhead in the learning process so I think this will save us time by defaulting this example. 
 
-Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
+Launch EDA Playground Tutorial
+1. Select Published Playgrounds in the top-left corner and search for Blink LED FPGA Example:
+![EDA Search Playground](../../assets/eda_playground.png)
+2. Click on the Blink LED FPGA Example. This will open up the Design Under Test (DUT) and Testbench Example
+3. Select Run
+4. EP Wave should display example design ![EDA Playground Wave](../../assets/epwave_led.png)
+
+What are we seeing?
+EDA Playground shows two files. The one on the right is the Design-Under-Test and the left side is the actual Testbench.
+
+Design-Under-Test (DUT)
+This is basically your design. The design tutorial_led_blink overall has 4 processes that Blink an LED at different rates.
+The example provided in NANDLAND ends up designing for 25MHz clock with the goal of having the LED blink every 1 sec., 100ms, 20ms, and 10ms.
+There is a mux that chooses between four options based on two switches that are on the devkit.
+
+DUT Adjustments for Simulation
+The problem with these values is that most free simulators limit the amount of data/signals you can capture. 
+Questa seemed happy with 10ms but actually starts crashing at around 83usec so there is a limitation of how much data you can capture.
+I ended up making adjustments to test each case every 10usec to be able to view in EP Wave.
+
+Testbench
+The testbench was adjusted to run at a 100MHz clock to be able to fit more data and tests every case.
+
+
+
